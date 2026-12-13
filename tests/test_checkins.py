@@ -219,11 +219,12 @@ class AdapterTests(unittest.TestCase):
 
     def test_v2ex_uses_same_day_confirmation_not_historical_balance(self):
         for after, expected in (("每日登录奖励已领取", True), ("历史余额 999", False)):
-            with patch.dict(os.environ, {"cookie": "fixture"}), patch.object(requests.sessions.Session, "request", side_effect=[FakeResponse({}, text="/mission/daily/redeem?once=123"), FakeResponse({}), FakeResponse({}, text=after)]) as calls:
+            with patch.dict(os.environ, {"cookie": "fixture"}), patch.object(requests.sessions.Session, "request", side_effect=[FakeResponse({}, text="/mission/daily/redeem?once=123"), FakeResponse({}, status=302), FakeResponse({}, text=after)]) as calls:
                 result = common.run(lambda: daily.checkin("v2ex"))
                 self.assertEqual(expected, result["success"])
                 self.assertEqual(3, calls.call_count)
                 self.assertTrue(all(call.kwargs["verify"] for call in calls.call_args_list))
+                self.assertTrue(all(call.kwargs["allow_redirects"] is False for call in calls.call_args_list))
 
     def test_baidu_only_signs_and_does_not_answer_questions(self):
         with patch.dict(os.environ, {"cookie": "fixture"}), patch.object(requests.sessions.Session, "request", return_value=FakeResponse({"points": 2})) as calls:

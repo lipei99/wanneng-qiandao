@@ -32,6 +32,9 @@ def checkin(key):
         kwargs["allow_redirects"] = False
         kwargs.setdefault("timeout", (10, 20))
         response = original(session, method, url, **kwargs)
+        # V2EX 的领取完成可以返回跳转；不跟随跳转，随后直接读取固定的奖励页确认。
+        if key == "v2ex" and url.startswith("https://www.v2ex.com/mission/daily/redeem?once=") and response.status_code in (301, 302, 303, 307, 308):
+            return response
         if not 200 <= response.status_code < 300:
             raise CheckinError(f"签到接口返回 HTTP {response.status_code}，请检查网页登录状态")
         return response
