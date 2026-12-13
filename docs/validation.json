@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-13",
+  "python": "3.11.15",
+  "requests": "2.32.3",
+  "catalogEntries": 18,
+  "offlineTestsPassed": 33,
+  "catalogGeneratorCheckPassed": true,
+  "upstreamOriginalFileHashesChecked": true,
+  "livePlatformAccountVerification": false,
+  "note": "离线测试全部使用合成响应，不向真实签到平台提交领取。APK 构建、宿主与真机结果由 App 工程 docs 记录。"
+}

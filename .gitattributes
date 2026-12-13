@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# 上游原文件以字节保留，哈希记录不受检出系统换行设置影响。
+dailycheckin/** -text -whitespace

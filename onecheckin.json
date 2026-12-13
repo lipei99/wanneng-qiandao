@@ -1,0 +1,566 @@
+{
+  "schemaVersion": 1,
+  "name": "万能签到精选",
+  "entries": [
+    {
+      "id": "tieba",
+      "name": "百度贴吧",
+      "description": "为已关注的贴吧签到；部分贴吧可能要求人工验证；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/tieba.py",
+      "serviceId": "dailycheckin:tieba",
+      "fields": [
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · 登录 Cookie",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "Sitoi/dailycheckin",
+      "verification": "offline-tested-live-unverified",
+      "category": "日常签到",
+      "login": {
+        "url": "https://tieba.baidu.com/",
+        "cookieUrl": "https://tieba.baidu.com/",
+        "requiredCookies": [
+          "BDUSS"
+        ],
+        "credentialField": "cookie"
+      }
+    },
+    {
+      "id": "baiduwp",
+      "name": "百度网盘",
+      "description": "仅会员成长值签到；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/baiduwp.py",
+      "serviceId": "dailycheckin:baiduwp",
+      "fields": [
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · 登录 Cookie",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "Sitoi/dailycheckin",
+      "verification": "offline-tested-live-unverified",
+      "category": "日常签到",
+      "login": {
+        "url": "https://pan.baidu.com/",
+        "cookieUrl": "https://pan.baidu.com/",
+        "requiredCookies": [
+          "BDUSS"
+        ],
+        "credentialField": "cookie"
+      }
+    },
+    {
+      "id": "enshan",
+      "name": "恩山无线论坛",
+      "description": "每日签到；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/enshan.py",
+      "serviceId": "dailycheckin:enshan",
+      "fields": [
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · 登录 Cookie",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "Sitoi/dailycheckin",
+      "verification": "offline-tested-live-unverified",
+      "category": "日常签到",
+      "login": {
+        "url": "https://www.right.com.cn/forum/",
+        "cookieUrl": "https://www.right.com.cn/forum/",
+        "requiredCookies": [],
+        "credentialField": "cookie"
+      }
+    },
+    {
+      "id": "fnnasclub",
+      "name": "飞牛社区",
+      "description": "每日打卡；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/fnnasclub.py",
+      "serviceId": "dailycheckin:fnnasclub",
+      "fields": [
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · 登录 Cookie",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "Sitoi/dailycheckin",
+      "verification": "offline-tested-live-unverified",
+      "category": "日常签到",
+      "login": {
+        "url": "https://club.fnnas.com/",
+        "cookieUrl": "https://club.fnnas.com/",
+        "requiredCookies": [],
+        "credentialField": "cookie"
+      }
+    },
+    {
+      "id": "v2ex",
+      "name": "V2EX",
+      "description": "领取每日登录奖励；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/v2ex.py",
+      "serviceId": "dailycheckin:v2ex",
+      "fields": [
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · 登录 Cookie",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "Sitoi/dailycheckin",
+      "verification": "offline-tested-live-unverified",
+      "category": "日常签到",
+      "login": {
+        "url": "https://www.v2ex.com/signin",
+        "cookieUrl": "https://www.v2ex.com/signin",
+        "requiredCookies": [
+          "A2"
+        ],
+        "credentialField": "cookie"
+      }
+    },
+    {
+      "id": "smzdm",
+      "name": "什么值得买",
+      "description": "只执行签到，不参与抽奖；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/smzdm.py",
+      "serviceId": "dailycheckin:smzdm",
+      "fields": [
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · 登录 Cookie",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "Sitoi/dailycheckin",
+      "verification": "offline-tested-live-unverified",
+      "category": "日常签到",
+      "login": {
+        "url": "https://www.smzdm.com/",
+        "cookieUrl": "https://www.smzdm.com/",
+        "requiredCookies": [
+          "__ckguid"
+        ],
+        "credentialField": "cookie"
+      }
+    },
+    {
+      "id": "youdao",
+      "name": "有道云笔记",
+      "description": "只调用签到接口领取空间；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/youdao.py",
+      "serviceId": "dailycheckin:youdao",
+      "fields": [
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · 登录 Cookie",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "Sitoi/dailycheckin",
+      "verification": "offline-tested-live-unverified",
+      "category": "日常签到",
+      "login": {
+        "url": "https://note.youdao.com/web/",
+        "cookieUrl": "https://note.youdao.com/web/",
+        "requiredCookies": [
+          "YNOTE_SESS"
+        ],
+        "credentialField": "cookie"
+      }
+    },
+    {
+      "id": "bilibili-live",
+      "name": "哔哩哔哩直播",
+      "description": "单独的每日签到入口；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/bilibili-live.py",
+      "serviceId": "dailycheckin:bilibili",
+      "fields": [
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · 登录 Cookie",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "Sitoi/dailycheckin",
+      "verification": "offline-tested-live-unverified",
+      "category": "日常签到",
+      "login": {
+        "url": "https://www.bilibili.com/",
+        "cookieUrl": "https://www.bilibili.com/",
+        "requiredCookies": [
+          "SESSDATA",
+          "bili_jct"
+        ],
+        "credentialField": "cookie"
+      }
+    },
+    {
+      "id": "bilibili-manga",
+      "name": "哔哩哔哩漫画",
+      "description": "单独的每日签到入口；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/bilibili-manga.py",
+      "serviceId": "dailycheckin:bilibili",
+      "fields": [
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · 登录 Cookie",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "Sitoi/dailycheckin",
+      "verification": "offline-tested-live-unverified",
+      "category": "日常签到",
+      "login": {
+        "url": "https://www.bilibili.com/",
+        "cookieUrl": "https://www.bilibili.com/",
+        "requiredCookies": [
+          "SESSDATA",
+          "bili_jct"
+        ],
+        "credentialField": "cookie"
+      }
+    },
+    {
+      "id": "alipan",
+      "name": "阿里云盘",
+      "description": "核对签到天数与当日记录；访问令牌过期后需重新登录；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/alipan.py",
+      "serviceId": "alipan",
+      "fields": [
+        {
+          "key": "access_token",
+          "label": "本机签到凭据 · access_token",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "Sitoi/dailycheckin",
+      "verification": "offline-tested-live-unverified",
+      "category": "日常签到",
+      "login": {
+        "url": "https://www.alipan.com/drive/",
+        "cookieUrl": "https://www.alipan.com/",
+        "storageKey": "token",
+        "storageField": "access_token",
+        "credentialField": "access_token"
+      }
+    },
+    {
+      "id": "modelscope",
+      "name": "魔搭 ModelScope 国内站",
+      "description": "通过当日 daily_active 发放流水确认魔粒到账；两站登录态分开；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/modelscope.py",
+      "serviceId": "modelscope",
+      "fields": [
+        {
+          "key": "token",
+          "label": "本机签到凭据 · ms- 访问令牌（或填 Cookie）",
+          "secret": true,
+          "required": false,
+          "defaultValue": ""
+        },
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · 网页 Cookie（或填访问令牌）",
+          "secret": true,
+          "required": false,
+          "defaultValue": ""
+        }
+      ],
+      "source": "Agent2Providers",
+      "verification": "offline-tested-live-unverified",
+      "category": "日常签到",
+      "login": {
+        "url": "https://modelscope.cn/",
+        "cookieUrl": "https://modelscope.cn/",
+        "requiredCookies": [
+          "m_session_id"
+        ],
+        "credentialField": "cookie"
+      }
+    },
+    {
+      "id": "modelscope-intl",
+      "name": "魔搭 ModelScope 国际站",
+      "description": "通过当日 daily_active 发放流水确认魔粒到账；两站登录态分开；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/modelscope-intl.py",
+      "serviceId": "modelscope-intl",
+      "fields": [
+        {
+          "key": "token",
+          "label": "本机签到凭据 · ms- 访问令牌（或填 Cookie）",
+          "secret": true,
+          "required": false,
+          "defaultValue": ""
+        },
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · 网页 Cookie（或填访问令牌）",
+          "secret": true,
+          "required": false,
+          "defaultValue": ""
+        }
+      ],
+      "source": "Agent2Providers",
+      "verification": "offline-tested-live-unverified",
+      "category": "日常签到",
+      "login": {
+        "url": "https://www.modelscope.ai/",
+        "cookieUrl": "https://www.modelscope.ai/",
+        "requiredCookies": [
+          "m_session_id"
+        ],
+        "credentialField": "cookie"
+      }
+    },
+    {
+      "id": "workbuddy",
+      "name": "WorkBuddy 国内版",
+      "description": "领取每日签到积分；手动填写官方会话，国际版无此签到接口；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/workbuddy.py",
+      "serviceId": "workbuddy",
+      "fields": [
+        {
+          "key": "access_token",
+          "label": "本机签到凭据 · accessToken",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        },
+        {
+          "key": "uid",
+          "label": "用户 ID",
+          "secret": false,
+          "required": true,
+          "defaultValue": ""
+        },
+        {
+          "key": "domain",
+          "label": "会话 domain（选填）",
+          "secret": false,
+          "required": false,
+          "defaultValue": ""
+        },
+        {
+          "key": "enterprise_id",
+          "label": "企业 ID（选填）",
+          "secret": false,
+          "required": false,
+          "defaultValue": ""
+        },
+        {
+          "key": "department",
+          "label": "部门（选填）",
+          "secret": false,
+          "required": false,
+          "defaultValue": ""
+        },
+        {
+          "key": "endpoint",
+          "label": "官方国内端点",
+          "secret": false,
+          "required": true,
+          "defaultValue": "https://www.workbuddy.cn"
+        }
+      ],
+      "source": "Agent2Providers",
+      "verification": "offline-tested-live-unverified",
+      "category": "日常签到"
+    },
+    {
+      "id": "loomy",
+      "name": "Loomy 每日积分",
+      "description": "使用已有 session 刷新每日赠送积分；返回业务码 000000 才确认；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/loomy.py",
+      "serviceId": "loomy",
+      "fields": [
+        {
+          "key": "session",
+          "label": "本机签到凭据 · Loomy session",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "Agent2Providers",
+      "verification": "offline-tested-live-unverified",
+      "category": "日常签到"
+    },
+    {
+      "id": "astudio",
+      "name": "讯飞 AStudio",
+      "description": "读取积分后触发每日登录，再核对通用与星火积分；零增加不报成功；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/astudio.py",
+      "serviceId": "astudio",
+      "fields": [
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · Cookie（含 token、account_id）",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        },
+        {
+          "key": "studio_version",
+          "label": "客户端版本",
+          "secret": false,
+          "required": true,
+          "defaultValue": "3.5.1"
+        }
+      ],
+      "source": "Agent2Providers",
+      "verification": "offline-tested-live-unverified",
+      "category": "日常签到",
+      "login": {
+        "url": "https://agent.xfyun.cn/",
+        "cookieUrl": "https://agent.xfyun.cn/",
+        "requiredCookies": [
+          "token",
+          "account_id"
+        ],
+        "credentialField": "cookie"
+      }
+    },
+    {
+      "id": "lobsterai",
+      "name": "有道龙虾 LobsterAI",
+      "description": "检查活动与当日状态，领取后回查；使用按账号和日期固定的幂等键；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/lobsterai.py",
+      "serviceId": "lobsterai",
+      "fields": [
+        {
+          "key": "access_token",
+          "label": "本机签到凭据 · accessToken",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        },
+        {
+          "key": "client_version",
+          "label": "官方客户端版本",
+          "secret": false,
+          "required": true,
+          "defaultValue": "2026.9.4"
+        }
+      ],
+      "source": "Agent2Providers",
+      "verification": "offline-tested-live-unverified",
+      "category": "日常签到"
+    },
+    {
+      "id": "raccoon",
+      "name": "小浣熊每日积分",
+      "description": "触发每日发放，核对 daily_grant 正积分账单；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/raccoon.py",
+      "serviceId": "raccoon",
+      "fields": [
+        {
+          "key": "access_token",
+          "label": "本机签到凭据 · 访问令牌",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        },
+        {
+          "key": "org_code",
+          "label": "组织代码（个人账号留空）",
+          "secret": false,
+          "required": false,
+          "defaultValue": ""
+        },
+        {
+          "key": "client_version",
+          "label": "客户端版本",
+          "secret": false,
+          "required": true,
+          "defaultValue": "v1.1.5"
+        }
+      ],
+      "source": "Agent2Providers",
+      "verification": "offline-tested-live-unverified",
+      "category": "日常签到"
+    },
+    {
+      "id": "newapi",
+      "name": "New API 站点通用签到",
+      "description": "填写自己的 HTTPS 站点与用户 ID；签到前后读取状态；需要验证码时在官方网页处理；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/newapi.py",
+      "serviceId": "newapi",
+      "fields": [
+        {
+          "key": "base_url",
+          "label": "站点地址（HTTPS）",
+          "secret": false,
+          "required": true,
+          "defaultValue": ""
+        },
+        {
+          "key": "user_id",
+          "label": "站点用户 ID",
+          "secret": false,
+          "required": true,
+          "defaultValue": ""
+        },
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · 登录 Cookie（或填账号令牌）",
+          "secret": true,
+          "required": false,
+          "defaultValue": ""
+        },
+        {
+          "key": "access_token",
+          "label": "本机签到凭据 · 账号令牌（非模型 API Key）",
+          "secret": true,
+          "required": false,
+          "defaultValue": ""
+        }
+      ],
+      "source": "qixing-jk/all-api-hub; QuantumNous/new-api",
+      "verification": "offline-tested-live-unverified",
+      "category": "日常签到"
+    }
+  ]
+}

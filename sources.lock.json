@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-13",
+  "sources": {
+    "dailycheckin": {
+      "repository": "Sitoi/dailycheckin",
+      "revision": "135cc236e59ac4f14bcddc44acb3cbb3ed6010b5",
+      "license": "MIT",
+      "use": "vendored-and-adapted"
+    },
+    "providers": {
+      "repository": "ProvidersPlugin/Agent2Providers",
+      "revision": "06f39dd8b81ffddc7bb4892c68c6e7eda00cdd4e",
+      "license": "AGPL-3.0",
+      "use": "python-adapters"
+    },
+    "webproviders": {
+      "repository": "ProvidersPlugin/Agent2WebProviders",
+      "revision": "1910ab2ead9d87c65ba666844a7ab508d26a8d74",
+      "license": "AGPL-3.0",
+      "use": "research-only"
+    },
+    "all-api-hub": {
+      "repository": "qixing-jk/all-api-hub",
+      "revision": "96d42ea9a682b5a45410aaacb780bc77c51f30f9",
+      "license": "AGPL-3.0",
+      "use": "new-api-contract-adapter"
+    },
+    "agent2api": {
+      "repository": "aimod-cc/Agent2API",
+      "revision": "185fb719d2431cd43a8eecf5cbf7f4f5ccb772ab",
+      "license": "AGPL-3.0",
+      "use": "research-only"
+    }
+  },
+  "vendoredFiles": {
+    "dailycheckin/__init__.py": {
+      "source": "dailycheckin",
+      "path": "dailycheckin/__init__.py",
+      "sha256": "6e78a9ad871fdc5751772ccb87c9d4fbdc6363d641be8559d39a949da03572b5"
+    },
+    "dailycheckin/tieba/__init__.py": {
+      "source": "dailycheckin",
+      "path": "dailycheckin/tieba/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dailycheckin/tieba/main.py": {
+      "source": "dailycheckin",
+      "path": "dailycheckin/tieba/main.py",
+      "sha256": "4ad771a05c7b3e06c73f2533fc21f419f5a0a0b732dfec376450a2b8be06b21b"
+    },
+    "dailycheckin/baiduwp/__init__.py": {
+      "source": "dailycheckin",
+      "path": "dailycheckin/baiduwp/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dailycheckin/baiduwp/main.py": {
+      "source": "dailycheckin",
+      "path": "dailycheckin/baiduwp/main.py",
+      "sha256": "65ae9b9924eddf3723cf0d5eebb293cf0ad0ba5b2ea5913b92a3163b4727be78"
+    },
+    "dailycheckin/enshan/__init__.py": {
+      "source": "dailycheckin",
+      "path": "dailycheckin/enshan/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dailycheckin/enshan/main.py": {
+      "source": "dailycheckin",
+      "path": "dailycheckin/enshan/main.py",
+      "sha256": "e8ccabfa9aee35f8d0ce5da039e29ce0865c9ac29953e6e29112c02d1927cd85"
+    },
+    "dailycheckin/fnnasclub/__init__.py": {
+      "source": "dailycheckin",
+      "path": "dailycheckin/fnnasclub/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dailycheckin/fnnasclub/main.py": {
+      "source": "dailycheckin",
+      "path": "dailycheckin/fnnasclub/main.py",
+      "sha256": "a2c9217703f3f982a46764bda384043eff0873acc7c3936faf63ae8a52bcfa63"
+    },
+    "dailycheckin/v2ex/__init__.py": {
+      "source": "dailycheckin",
+      "path": "dailycheckin/v2ex/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dailycheckin/v2ex/main.py": {
+      "source": "dailycheckin",
+      "path": "dailycheckin/v2ex/main.py",
+      "sha256": "f04c94693b965bfaff6a488f791c349e928b071878d202ec606ae244d88908e0"
+    },
+    "dailycheckin/smzdm/__init__.py": {
+      "source": "dailycheckin",
+      "path": "dailycheckin/smzdm/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dailycheckin/smzdm/main.py": {
+      "source": "dailycheckin",
+      "path": "dailycheckin/smzdm/main.py",
+      "sha256": "31b189d5be430a25d6c4826cecab381f5acea8f5dfbc2847958dec494a2c0651"
+    },
+    "dailycheckin/youdao/__init__.py": {
+      "source": "dailycheckin",
+      "path": "dailycheckin/youdao/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dailycheckin/youdao/main.py": {
+      "source": "dailycheckin",
+      "path": "dailycheckin/youdao/main.py",
+      "sha256": "593fbb4a11604e22379d07315935872c10ed249fad80268811dcded16c0c8c40"
+    }
+  },
+  "adapterEvidence": {
+    "ai_platforms": "crates/providers/src/providers/{modelscope,workbuddy/billing,loomy,astudio,lobsterai}/{checkin.rs,client.rs,endpoints.rs,transactions.rs}",
+    "raccoon": "crates/providers/src/providers/raccoon/{balance.rs,headers.rs}",
+    "newapi": "src/services/checkin/autoCheckin/providers/newApiProtocol.ts; src/services/apiService/newApiFamily/checkInDto.ts; https://github.com/QuantumNous/new-api/blob/2d8e50bf36e94200b809dfb39e73624ec48b1e23/controller/checkin.go"
+  }
+}
