@@ -1,7 +1,33 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-13",
+  "reviewedAt": "2026-12-14",
   "sources": {
+    "miyoqian": {
+      "repository": "Marchen-orz/MiyoQian",
+      "revision": "8d03f3e90407f477ac89bdca7d2533766ec5b990",
+      "license": "MIT",
+      "use": "python-adapters"
+    },
+    "checkinpanel": {
+      "repository": "OreosLab/checkinpanel",
+      "license": "MIT",
+      "use": "python-adapters"
+    },
+    "ql-script-hub": {
+      "repository": "agluo/ql-script-hub",
+      "license": "MIT",
+      "use": "python-adapters"
+    },
+    "jichang_dailycheckin": {
+      "repository": "bighammer-link/jichang_dailycheckin",
+      "license": "MIT",
+      "use": "python-adapters"
+    },
+    "personal-scripts": {
+      "repository": "deeplee/personal-scripts",
+      "license": "MIT",
+      "use": "python-adapters"
+    },
     "dailycheckin": {
       "repository": "Sitoi/dailycheckin",
       "revision": "135cc236e59ac4f14bcddc44acb3cbb3ed6010b5",

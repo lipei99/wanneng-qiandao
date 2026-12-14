@@ -253,6 +253,35 @@
       }
     },
     {
+      "id": "bilibili-daily",
+      "name": "哔哩哔哩每日登录奖励",
+      "description": "每天登录领取经验与硬币；先取匿名 Cookie 规避风控 412；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/bilibili-daily.py",
+      "serviceId": "bilibili-daily",
+      "fields": [
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · 登录 Cookie",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "Sitoi/dailycheckin",
+      "verification": "offline-tested-live-unverified",
+      "category": "影音与内容",
+      "login": {
+        "url": "https://www.bilibili.com/",
+        "cookieUrl": "https://www.bilibili.com/",
+        "requiredCookies": [
+          "SESSDATA",
+          "bili_jct"
+        ],
+        "credentialField": "cookie"
+      }
+    },
+    {
       "id": "alipan",
       "name": "阿里云盘",
       "description": "核对签到天数与当日记录；访问令牌过期后需重新登录；已适配，真实账号待验证。",
@@ -561,6 +590,458 @@
       "source": "qixing-jk/all-api-hub; QuantumNous/new-api",
       "verification": "offline-tested-live-unverified",
       "category": "日常签到"
+    },
+    {
+      "id": "miyoushe",
+      "name": "米游社游戏签到（国服）",
+      "description": "原神、星穹铁道、绝区零、崩坏3、未定事件簿、崩坏学园2、星布谷地；每轮先用 stoken 续期 cookie_token_v2，再逐角色签到；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/miyoushe.py",
+      "serviceId": "miyoushe",
+      "fields": [
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · 米游社网页 Cookie（需含 ltoken_v2）",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        },
+        {
+          "key": "stoken",
+          "label": "stoken（选填，用于自动续期 48 小时的 cookie_token_v2）",
+          "secret": true,
+          "required": false,
+          "defaultValue": ""
+        },
+        {
+          "key": "games",
+          "label": "签到哪些游戏（逗号分隔，留空=全部）",
+          "secret": false,
+          "required": false,
+          "defaultValue": ""
+        }
+      ],
+      "source": "Marchen-orz/MiyoQian",
+      "verification": "offline-tested-live-unverified",
+      "category": "游戏签到",
+      "login": {
+        "url": "https://user.miyoushe.com/",
+        "cookieUrl": "https://user.miyoushe.com/",
+        "requiredCookies": [
+          "ltoken_v2"
+        ],
+        "credentialField": "cookie"
+      }
+    },
+    {
+      "id": "hoyolab",
+      "name": "HoYoLAB 社区签到（国际服）",
+      "description": "国际服原神、星穹铁道、绝区零、崩坏3、未定事件簿；只需粘贴 HoYoLAB cookie，不需要设备指纹；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/hoyolab.py",
+      "serviceId": "hoyolab",
+      "fields": [
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · HoYoLAB Cookie（ltuid_v2 与 ltoken_v2）",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        },
+        {
+          "key": "games",
+          "label": "签到哪些游戏（逗号分隔，留空=全部）",
+          "secret": false,
+          "required": false,
+          "defaultValue": ""
+        }
+      ],
+      "source": "Marchen-orz/MiyoQian",
+      "verification": "offline-tested-live-unverified",
+      "category": "游戏签到",
+      "login": {
+        "url": "https://www.hoyolab.com/",
+        "cookieUrl": "https://www.hoyolab.com/",
+        "requiredCookies": [
+          "ltuid_v2",
+          "ltoken_v2"
+        ],
+        "credentialField": "cookie"
+      }
+    },
+    {
+      "id": "glados",
+      "name": "GLaDOS 机场签到",
+      "description": "机场每日签到领取流量；Cookie 失效会明确提示；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/glados.py",
+      "serviceId": "glados",
+      "fields": [
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · GLaDOS 登录 Cookie",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "OreosLab/checkinpanel",
+      "verification": "offline-tested-live-unverified",
+      "category": "机场与网络",
+      "login": {
+        "url": "https://glados.rocks/console",
+        "cookieUrl": "https://glados.rocks/console",
+        "requiredCookies": [],
+        "credentialField": "cookie"
+      }
+    },
+    {
+      "id": "wps",
+      "name": "WPS 每日签到",
+      "description": "只执行签到；遇到图形验证码时提示手动处理，不做自动打码；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/wps.py",
+      "serviceId": "wps",
+      "fields": [
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · WPS 登录 Cookie",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "OreosLab/checkinpanel",
+      "verification": "offline-tested-live-unverified",
+      "category": "日常签到",
+      "login": {
+        "url": "https://vip.wps.cn/",
+        "cookieUrl": "https://vip.wps.cn/",
+        "requiredCookies": [],
+        "credentialField": "cookie"
+      }
+    },
+    {
+      "id": "haidilao",
+      "name": "海底捞会员签到",
+      "description": "用 openId 与 uid 换取令牌后签到，并回查碎片余额；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/haidilao.py",
+      "serviceId": "haidilao",
+      "fields": [
+        {
+          "key": "openid",
+          "label": "本机签到凭据 · openId",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        },
+        {
+          "key": "uid",
+          "label": "会员 uid",
+          "secret": false,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "OreosLab/checkinpanel",
+      "verification": "offline-tested-live-unverified",
+      "category": "日常签到"
+    },
+    {
+      "id": "quark",
+      "name": "夸克网盘签到",
+      "description": "每日领取成长空间；已签到会显示连签进度；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/quark.py",
+      "serviceId": "quark",
+      "fields": [
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · 夸克网盘 Cookie",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "agluo/ql-script-hub",
+      "verification": "offline-tested-live-unverified",
+      "category": "云盘与存储",
+      "login": {
+        "url": "https://pan.quark.cn/",
+        "cookieUrl": "https://pan.quark.cn/",
+        "requiredCookies": [],
+        "credentialField": "cookie"
+      }
+    },
+    {
+      "id": "cloud189",
+      "name": "天翼云盘签到",
+      "description": "用手机号与密码登录后签到领取空间；不做抽奖与相册任务；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/cloud189.py",
+      "serviceId": "cloud189",
+      "fields": [
+        {
+          "key": "username",
+          "label": "本机签到凭据 · 手机号",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        },
+        {
+          "key": "password",
+          "label": "登录密码",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "OreosLab/checkinpanel",
+      "verification": "offline-tested-live-unverified",
+      "category": "云盘与存储"
+    },
+    {
+      "id": "uc",
+      "name": "UC 网盘签到",
+      "description": "每日领取成长空间；与夸克同属阿里系接口；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/uc.py",
+      "serviceId": "uc",
+      "fields": [
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · UC 网盘 Cookie",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "aliyun-family",
+      "verification": "offline-tested-live-unverified",
+      "category": "云盘与存储",
+      "login": {
+        "url": "https://drive.uc.cn/",
+        "cookieUrl": "https://drive.uc.cn/",
+        "requiredCookies": [],
+        "credentialField": "cookie"
+      }
+    },
+    {
+      "id": "yun139",
+      "name": "中国移动云盘签到",
+      "description": "复制网页请求头的 Authorization 即可签到领云朵；不做上传、互动礼与兑换；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/yun139.py",
+      "serviceId": "yun139",
+      "fields": [
+        {
+          "key": "phone",
+          "label": "本机签到凭据 · 手机号",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        },
+        {
+          "key": "auth",
+          "label": "Authorization（Basic 开头，从 yun.139.com 请求头复制）",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "deeplee/personal-scripts",
+      "verification": "offline-tested-live-unverified",
+      "category": "云盘与存储"
+    },
+    {
+      "id": "nodeseek",
+      "name": "NodeSeek 签到",
+      "description": "领取每日鸡腿；Cookie 失效会明确提示；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/nodeseek.py",
+      "serviceId": "nodeseek",
+      "fields": [
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · NodeSeek Cookie",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "agluo/ql-script-hub",
+      "verification": "offline-tested-live-unverified",
+      "category": "论坛与社区",
+      "login": {
+        "url": "https://www.nodeseek.com/",
+        "cookieUrl": "https://www.nodeseek.com/",
+        "requiredCookies": [],
+        "credentialField": "cookie"
+      }
+    },
+    {
+      "id": "csdn",
+      "name": "CSDN 签到",
+      "description": "只执行签到，不参与抽奖；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/csdn.py",
+      "serviceId": "csdn",
+      "fields": [
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · CSDN Cookie",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "OreosLab/checkinpanel",
+      "verification": "offline-tested-live-unverified",
+      "category": "论坛与社区",
+      "login": {
+        "url": "https://www.csdn.net/",
+        "cookieUrl": "https://www.csdn.net/",
+        "requiredCookies": [],
+        "credentialField": "cookie"
+      }
+    },
+    {
+      "id": "juejin",
+      "name": "掘金签到",
+      "description": "领取每日矿石；只签到，不抽奖；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/juejin.py",
+      "serviceId": "juejin",
+      "fields": [
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · 掘金 Cookie",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "OreosLab/checkinpanel",
+      "verification": "offline-tested-live-unverified",
+      "category": "论坛与社区",
+      "login": {
+        "url": "https://juejin.cn/",
+        "cookieUrl": "https://juejin.cn/",
+        "requiredCookies": [],
+        "credentialField": "cookie"
+      }
+    },
+    {
+      "id": "ikuuu",
+      "name": "ikuuu 机场签到",
+      "description": "邮箱密码登录后领取每日流量；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/ikuuu.py",
+      "serviceId": "ikuuu",
+      "fields": [
+        {
+          "key": "email",
+          "label": "本机签到凭据 · 登录邮箱",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        },
+        {
+          "key": "passwd",
+          "label": "登录密码",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "bighammer-link/jichang_dailycheckin",
+      "verification": "offline-tested-live-unverified",
+      "category": "机场与网络"
+    },
+    {
+      "id": "netease",
+      "name": "网易云音乐签到",
+      "description": "每日签到领云贝；weapi 加密在本地完成；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/netease.py",
+      "serviceId": "netease",
+      "fields": [
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · 网易云音乐 Cookie",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "deeplee/personal-scripts",
+      "verification": "offline-tested-live-unverified",
+      "category": "影音与内容",
+      "login": {
+        "url": "https://music.163.com/",
+        "cookieUrl": "https://music.163.com/",
+        "requiredCookies": [
+          "MUSIC_U"
+        ],
+        "credentialField": "cookie"
+      }
+    },
+    {
+      "id": "tencent-video",
+      "name": "腾讯视频签到",
+      "description": "每日签到领 V力值；需要完整 Cookie（含 vqq_openid）；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/tencent-video.py",
+      "serviceId": "tencent-video",
+      "fields": [
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · 腾讯视频 Cookie",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "deeplee/personal-scripts",
+      "verification": "offline-tested-live-unverified",
+      "category": "影音与内容",
+      "login": {
+        "url": "https://film.video.qq.com/",
+        "cookieUrl": "https://film.video.qq.com/",
+        "requiredCookies": [
+          "vqq_access_token"
+        ],
+        "credentialField": "cookie"
+      }
+    },
+    {
+      "id": "iqiyi",
+      "name": "爱奇艺签到",
+      "description": "自然月签到与网页积分签到；不抽奖；已适配，真实账号待验证。",
+      "engine": "PYTHON",
+      "path": "scripts/iqiyi.py",
+      "serviceId": "iqiyi",
+      "fields": [
+        {
+          "key": "cookie",
+          "label": "本机签到凭据 · 爱奇艺 Cookie（含 P00001、P00003）",
+          "secret": true,
+          "required": true,
+          "defaultValue": ""
+        }
+      ],
+      "source": "deeplee/personal-scripts",
+      "verification": "offline-tested-live-unverified",
+      "category": "影音与内容",
+      "login": {
+        "url": "https://www.iqiyi.com/",
+        "cookieUrl": "https://www.iqiyi.com/",
+        "requiredCookies": [
+          "P00001"
+        ],
+        "credentialField": "cookie"
+      }
     }
   ]
 }
