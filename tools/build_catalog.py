@@ -150,7 +150,10 @@ def main():
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(content, encoding="utf-8", newline="\n")
     if args.bundle:
-        includes = [ROOT / path for path in ("onecheckin.json", "sources.lock.json", "README.md", "NOTICE.md", "LICENSE", "docs/research.md")]
+        includes = [ROOT / path for path in (
+            "onecheckin.json", "sources.lock.json", "README.md", "NOTICE.md", "LICENSE",
+            "CONTRIBUTING.md", "docs/research.md", "docs/PROVENANCE.md",
+        )]
         for folder in ("checkins", "scripts", "dailycheckin", "licenses"):
             includes.extend(path for path in (ROOT / folder).rglob("*") if path.is_file() and "__pycache__" not in path.parts and path.suffix not in (".pyc", ".pyo"))
         args.bundle.parent.mkdir(parents=True, exist_ok=True)
